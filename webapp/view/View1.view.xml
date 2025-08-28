@@ -1,0 +1,50 @@
+<mvc:View 
+    controllerName="btp.smartcontrolappexplorthroughv2.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns="sap.m"
+    height="100%">
+
+    <Page title="Employee Management">
+        <content>
+
+            <!-- SmartFilterBar bound to employee entitySet -->
+            <smartFilterBar:SmartFilterBar 
+                id="smartFilterBar"
+                entitySet="employee" 
+                persistencyKey="SmartFilter_Employee">
+                <!-- <smartFilterBar:controlConfiguration>
+                    <smartFilterBar:ControlConfiguration key="employee_name" />
+                    <smartFilterBar:ControlConfiguration key="title" />
+                </smartFilterBar:controlConfiguration> -->
+            </smartFilterBar:SmartFilterBar>
+
+            <!-- SmartTable bound to employee entitySet -->
+          <smartTable:SmartTable 
+            id="EmployeeTable"
+            entitySet="employee"
+            smartFilterId="smartFilterBar"
+            tableType="ResponsiveTable"
+            enableExport="true"
+            useVariantManagement="false"
+            useTablePersonalisation="true"
+            header="Employee List"
+            showRowCount="true"
+            persistencyKey="SmartTableEmployee"
+            enableAutoBinding="true"
+            demandPopin="true"
+            class="sapUiResponsiveContentPadding"
+            enableAutoColumnWidth="true"
+            initiallyVisibleFields="employee_Id,employee_name,firstname,lastname,title">
+        </smartTable:SmartTable>
+         <Button 
+            press=".onclickbutton"
+            text="CLICK ME"
+            class="sapUiSmallMarginEnd"/>
+        </content>
+    </Page>
+</mvc:View>
